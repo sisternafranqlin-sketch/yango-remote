@@ -3,87 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yango Remote - Invitación</title>
-
+<title>YANGO REMOTE</title>
 <style>
 body {
-    margin: 0;
-    background: #D50000;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 35px 20px;
+  margin: 0;
+  padding: 20px;
+  background: #D50000;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
-
 .contenedor {
-    border: 3px solid white;
-    border-radius: 18px;
-    padding: 30px 20px;
-    margin-top: 70px;
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 22px;
+  border: 3px solid white;
+  border-radius: 18px;
 }
-
-h1 {
-    font-size: 38px;
+button, input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 9px;
+  font-size: 16px;
 }
-
 button {
-    width: 100%;
-    padding: 17px;
-    margin-top: 20px;
-    border: 2px solid white;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
+  border: 2px solid white;
+  font-weight: bold;
+  background: white;
+  color: #D50000;
 }
-
-#aceptar {
-    background: white;
-    color: #D50000;
+input {
+  border: 1px solid white;
 }
-
-#rechazar {
-    background: transparent;
-    color: white;
+#chat {
+  display: none;
+  margin-top: 20px;
 }
-
+#mensajes {
+  background: white;
+  color: #222;
+  min-height: 150px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
 </style>
 </head>
-
 <body>
-
 <div class="contenedor">
-
 <h1>YANGO REMOTE</h1>
-
 <h2>Asistencia remota</h2>
 
-<p>Has recibido una invitación para una sesión de asistencia.</p>
+<div id="inicio">
+<p>Bienvenido. Crea una sala o únete a una sesión.</p>
+<button onclick="crearSala()">CREAR SALA</button>
+<input id="codigo" placeholder="Código de sala">
+<button onclick="unirse()">UNIRSE A SALA</button>
+</div>
 
-<p>Esta es una demostración. No se accede al dispositivo ni se recopilan datos.</p>
-
-<button id="aceptar" onclick="aceptar()">
-ACEPTAR INVITACIÓN
-</button>
-
-<button id="rechazar" onclick="rechazar()">
-RECHAZAR
-</button>
-
-<p id="resultado"></p>
-
+<div id="chat">
+<h3 id="titulo"></h3>
+<p>Sesión de demostración</p>
+<div id="mensajes"></div>
+<input id="mensaje" placeholder="Escribe un mensaje">
+<button onclick="enviar()">ENVIAR</button>
+<button onclick="salir()">TERMINAR SESIÓN</button>
+</div>
 </div>
 
 <script>
-function aceptar() {
-    document.getElementById("resultado").innerText =
-    "Has aceptado la invitación de demostración.";
+let sala = "";
+
+function crearSala() {
+  sala = Math.random().toString(36).substring(2, 8).toUpperCase();
+  entrar();
+  document.getElementById("titulo").innerText =
+    "Sala: " + sala;
+  document.getElementById("mensajes").innerHTML =
+    "Sala creada. Comparte este código: " + sala;
 }
 
-function rechazar() {
-    document.getElementById("resultado").innerText =
-    "Has rechazado la invitación.";
+function unirse() {
+  sala = document.getElementById("codigo").value.trim();
+  if (!sala) {
+    alert("Escribe un código de sala.");
+    return;
+  }
+  entrar();
+  document.getElementById("titulo").innerText =
+    "Sala: " + sala;
+}
+
+function entrar() {
+  document.getElementById("inicio").style.display = "none";
+  document.getElementById("chat").style.display = "block";
+}
+
+function enviar() {
+  let campo = document.getElementById("mensaje");
+  if (!campo.value.trim()) return;
+  let p = document.createElement("p");
+  p.textContent = "Tú: " + campo.value;
+  document.getElementById("mensajes").appendChild(p);
+  campo.value = "";
+}
+
+function salir() {
+  sala = "";
+  document.getElementById("chat").style.display = "none";
+  document.getElementById("inicio").style.display = "block";
+  document.getElementById("mensajes").innerHTML = "";
 }
 </script>
-
 </body>
 </html>
