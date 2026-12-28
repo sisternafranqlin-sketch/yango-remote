@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yango Remote - Invitación</title>
+
+<style>
+body {
+    margin: 0;
+    background: #D50000;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.contenedor {
+    border: 3px solid white;
+    border-radius: 18px;
+    padding: 30px 20px;
+    margin-top: 70px;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+button {
+    width: 100%;
+    padding: 17px;
+    margin-top: 20px;
+    border: 2px solid white;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#aceptar {
+    background: white;
+    color: #D50000;
+}
+
+#rechazar {
+    background: transparent;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>YANGO REMOTE</h1>
+
+<h2>Asistencia remota</h2>
+
+<p>Has recibido una invitación para una sesión de asistencia.</p>
+
+<p>Esta es una demostración. No se accede al dispositivo ni se recopilan datos.</p>
+
+<button id="aceptar" onclick="aceptar()">
+ACEPTAR INVITACIÓN
+</button>
+
+<button id="rechazar" onclick="rechazar()">
+RECHAZAR
+</button>
+
+<p id="resultado"></p>
+
+</div>
+
+<script>
+function aceptar() {
+    document.getElementById("resultado").innerText =
+    "Has aceptado la invitación de demostración.";
+}
+
+function rechazar() {
+    document.getElementById("resultado").innerText =
+    "Has rechazado la invitación.";
+}
+</script>
+
+</body>
+</html>
